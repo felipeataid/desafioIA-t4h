@@ -14,14 +14,13 @@
 ---
 
 ## 📋 Índice
-- [Link para teste via streamlit cloud](https://bancoagilasistente.streamlit.app/)
 - [Visão Geral](#-visão-geral)
 - [Arquitetura do Sistema](#-arquitetura-do-sistema)
 - [Funcionalidades Implementadas](#-funcionalidades-implementadas)
 - [Desafios Enfrentados e Soluções](#-desafios-enfrentados-e-soluções)
 - [Escolhas Técnicas e Justificativas](#-escolhas-técnicas-e-justificativas)
 - [Tutorial de Execução](#-tutorial-de-execução)
-- [Estrutura do Código](#-estrutura-do-código)
+- [Estrutura do Código](#-estrutura-do-código)](https://github.com/felipeataid/desafioIA-t4h/edit/main/README.md)
 
 ---
 
@@ -252,47 +251,7 @@ def registrar_cpf(cpf: str) -> str:
     return "CPF salvo. Informe a data."
 ```
 
-### Desafio 2: Formatação de Respostas (Listas e Valores)
-
-**Problema:** Os bullet points apareciam na mesma linha, valores monetários não formatados corretamente, textos quebrados.
-
-**Solução:** 
-1. Instruções explícitas de formatação para cada agente 
-2. Função auxiliar `_formatar_reais()` para valores monetários
-3. Uso de hífens `-` em vez de bullets `•` para compatibilidade Markdown
-4. Ajustes no frontend Streamlit para renderização correta fazendo a formatação da resposta recebida do modelo (GPT).
-
-```python
-def _formatar_reais(valor: float) -> str:
-    """R$ 15.000,50 (padrão brasileiro)"""
-    return f"R$ {valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-```
-
-### Desafio 3: Tratamento de erros de API 
-
-**Problema:** Comunicação entre a API do OpenAI que retornava os erros (429 -> limite, 404 -> não encontrado).
-
-**Solução:** Ter um tratamento de erro ao processar a mensagem, que quando ele processava a mensagem e recebia um erro da API, ele retornava uma mensagem amigável ao usuário e conexao e fechada na interface.
-
-```python
-# agent/agents.py
-except Exception as e:
-        error_str = str(e).lower()
-        # Tratar erros específicos da API
-        if "no response from" in error_str:
-            error_msg = "Desculpe, não consegui processar sua solicitação. Poderia reformular ou tentar novamente?"
-        elif "500" in error_str or "internal" in error_str:
-            error_msg = "O serviço está temporariamente indisponível. Por favor, tente novamente em alguns segundos."
-        elif "429" in error_str or "rate" in error_str:
-            error_msg = "Muitas solicitações. Por favor, aguarde um momento e tente novamente."
-        elif "401" in error_str or "403" in error_str or "unauthorized" in error_str:
-            error_msg = "Erro de configuração do sistema. Entre em contato com o suporte."
-        else:
-            error_msg = "Desculpe, não foi possível processar sua solicitação. Tente novamente."
-        return False, error_msg
-```
-
-### Desafio 4: Contexto Entre Mensagens (Histórico e Memória)
+### Desafio 2: Contexto Entre Mensagens (Histórico e Memória)
 
 **Problema:** O agente não lembrava de informações anteriores da conversa, não havia persistência de histórico/estado da sessão, e não memorizava preferências ou fatos sobre o cliente entre sessões.
 
@@ -312,6 +271,21 @@ Team(
 
 # No processar_mensagem, usa CPF como user_id para isolar memórias
 response = team.run(mensagem, session_id=session_id, user_id=cpf_autenticado)
+```
+### Desafio 2: Formatação de Respostas (Listas e Valores)
+
+**Problema:** Os bullet points apareciam na mesma linha, valores monetários não formatados corretamente, textos quebrados.
+
+**Solução:** 
+1. Instruções explícitas de formatação para cada agente 
+2. Função auxiliar `_formatar_reais()` para valores monetários
+3. Uso de hífens `-` em vez de bullets `•` para compatibilidade Markdown
+4. Ajustes no frontend Streamlit para renderização correta fazendo a formatação da resposta recebida do modelo (GPT).
+
+```python
+def _formatar_reais(valor: float) -> str:
+    """R$ 15.000,50 (padrão brasileiro)"""
+    return f"R$ {valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 ```
 
 **Benefícios da Memória Automática:**
