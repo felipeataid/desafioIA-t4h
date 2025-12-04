@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+
+*.pyc
+.env
+.DS_Store
+.pdf
+.locks
+.pytest_cache/
+docs/
+
+# Streamlit secrets (nunca commitar chaves reais!)
+.streamlit/secrets.toml

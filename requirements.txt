@@ -1,0 +1,14 @@
+# Dependências principais do projeto Banco Ágil
+agno
+fastapi
+uvicorn
+python-dotenv
+pandas
+streamlit
+websockets
+pytest
+pytest-asyncio
+httpx
+tavily
+sqlalchemy
+openai
