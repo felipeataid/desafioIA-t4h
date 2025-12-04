@@ -1,4 +1,4 @@
-# 🏦 Assistente Bancário - Banco Ágil
+# 🏦 Assistente Virtual - Banco Ágil
 
 <div align="center">
 
@@ -26,7 +26,7 @@
 
 ## 🎯 Visão Geral
 
-O **Banco Ágil** é um assistente bancário virtual desenvolvido com arquitetura de **Time de Agentes Especializados** utilizando o framework **Agno**. O sistema simula um atendimento bancário completo, oferecendo:
+A **Luisa** é um assistente virtual desenvolvido com arquitetura de **Time de Agentes Especializados** utilizando o framework **Agno**. O sistema simula um atendimento bancário completo, oferecendo:
 
 - **Autenticação segura** via CPF e data de nascimento
 - **Consulta e solicitação de limite de crédito**
